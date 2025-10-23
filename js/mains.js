@@ -1,6 +1,8 @@
+/* INiciacion de variables de puntos de cada usuario con valor cero (0). EStas variables realizan el seguimeinto de los puntos obtenidos por cada usuario o jugador. */
 let puntosUsuario = 0;
 let puntosPC = 0;
 
+/* EStas lineas de codigo son la seleccion especifica de los elementos dese el archivo HTML */
 let instrucciones = document.querySelector("#instrucciones");
 let contenedorPuntosUsuario = document.querySelector("#puntos-usuario");
 let contenedorPuntosPC = document.querySelector("#puntos-computadora");
@@ -11,11 +13,16 @@ let elegiTuArma = document.querySelector("#elegi-tu-arma");
 let contenedorEleccionUsuario = document.querySelector("#eleccion-usuario");
 let contenedorEleccionPC = document.querySelector("#eleccion-computadora");
 
+/* ESte fragmento de codigo selecciona todos los elementos de armas disponibles en el HTML mediante
+`document.querySelectorAll(".arma")`. Luego itera sobre cada uno de estos elementos usando el método
+`forEach` para agregar un detector de evento a cada elemento. */
 let botonesArmas = document.querySelectorAll(".arma");
 botonesArmas.forEach(boton => {
     boton.addEventListener("click", iniciarTurno);
 });
 
+/* La funcion `iniciarTurno` es el responsable para iniciar turno en el juego de piedra-papel-tijera, o
+A continuacion el desgloce de dicha funcion: */
 function iniciarTurno(e) {
     
     let eleccionPC = Math.floor(Math.random() * 3);
@@ -38,6 +45,8 @@ function iniciarTurno(e) {
     // papel vence a piedra
     // si son iguales es empate
 
+    /* Esta declaracion `if` chequea las combinaciones o seleccion hecha por el jugador y por el PC en el juego de piedra papel o tijera para determinar el ganador. 
+    En este fragmento de codigo se implementan las reglas de seleccion */
     if (
         (eleccionUsuario === "piedra🪨" && eleccionPC === "tijera✂️") ||
         (eleccionUsuario === "tijera✂️" && eleccionPC === "papel📋") ||
@@ -54,11 +63,14 @@ function iniciarTurno(e) {
         empate();
     }
 
+  
     mensaje.classList.remove("disabled");
     contenedorEleccionUsuario.innerText = eleccionUsuario;
     contenedorEleccionPC.innerText = eleccionPC;
 
-    if (puntosUsuario === 5 || puntosPC === 5) {
+    /* ESte bloque de codigo chequea los puntos del jugador y de la PC y valida cual de ellos tiene un total de 5 puntos 
+    If either of them reaches 5 points, y mostrar mansaje de ganador o no  */
+    f (puntosUsuario === 5 || puntosPC === 5) {
 
         if (puntosUsuario === 5) {
             instrucciones.innerText = "🔥 ¡Ganaste el juego! 🔥"
@@ -76,6 +88,9 @@ function iniciarTurno(e) {
 
 }
 
+/**
+ * Esta funcion incrementa los puntos obtenidos por cada uno de los jugadores y muestra el mensaje haciendo alusion al ganador del punto actual.
+ */
 function ganaUsuario() {
     puntosUsuario++;
     contenedorPuntosUsuario.innerText = puntosUsuario;
