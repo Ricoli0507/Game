@@ -70,7 +70,7 @@ function iniciarTurno(e) {
 
     /* ESte bloque de codigo chequea los puntos del jugador y de la PC y valida cual de ellos tiene un total de 5 puntos 
     If either of them reaches 5 points, y mostrar mansaje de ganador o no  */
-    f (puntosUsuario === 5 || puntosPC === 5) {
+    if (puntosUsuario === 5 || puntosPC === 5) {
 
         if (puntosUsuario === 5) {
             instrucciones.innerText = "🔥 ¡Ganaste el juego! 🔥"
